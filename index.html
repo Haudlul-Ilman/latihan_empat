@@ -1,80 +1,196 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
-    <link rel="stylesheet" href="style.css">
-    <title>Latihan_empat</title>
-    
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Article Mockup</title>
+
+  <!-- Fonts (Google Fonts) -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------- Reset & base -------- */
+    * { box-sizing: border-box; }
+    html,body { height:100%; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#222;
+      margin:0;
+      background:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+    }
+
+    /* -------- Layout container -------- */
+    .page {
+      display:flex;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .article {
+      width:100%;
+      max-width:760px; /* column width similar to image */
+    }
+
+    /* -------- Badge (Culture & Socials) -------- */
+    .badge {
+      display:inline-block;
+      background:#9c6b25; /* brown/gold */
+      color:#fff;
+      padding:6px 14px;
+      border-radius:6px;
+      font-weight:600;
+      font-size:13px;
+      letter-spacing:0.02em;
+      margin:0 auto;
+      text-transform:none;
+    }
+    .badge-wrap { text-align:center; margin-bottom:18px; }
+
+    /* -------- Headline & subhead -------- */
+    .headline {
+      font-family: "Merriweather", Georgia, serif;
+      font-weight:700;
+      font-size:36px;
+      text-align:center;
+      margin:0;
+      line-height:1.08;
+      color:#0b0b0b;
+    }
+    .kicker {
+      text-align:center;
+      color:#6b6b6b;
+      margin-top:14px;
+      margin-bottom:30px;
+      font-size:16px;
+      max-width:720px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+
+    /* -------- Image block -------- */
+    figure {
+      margin:0 0 28px 0;
+      background:#f7f7f7;
+      padding:12px; /* like small white border in image */
+      border-radius:2px;
+    }
+    .hero {
+      width:100%;
+      display:block;
+      height:auto;
+      max-height:520px;
+      object-fit:cover;
+      display:block;
+      border-radius:2px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.02) inset;
+    }
+
+    /* -------- Article content -------- */
+    .content p {
+      margin:0 0 18px 0;
+      color:#333;
+      font-size:15px;
+    }
+
+    .content p strong, .content p b {
+      font-weight:600;
+    }
+
+    /* small link style inside paragraph */
+    .content a {
+      color:#0b4ea2;
+      text-decoration:underline;
+    }
+
+    /* Section headings inside article */
+    .section-title {
+      font-family: "Merriweather", serif;
+      font-size:20px;
+      margin:26px 0 12px;
+      font-weight:700;
+    }
+
+    /* Gray boxed author note at bottom */
+    .author-box {
+      border:1px solid #e0e0e0;
+      padding:16px;
+      margin:28px 0 60px;
+      background:#fafafa;
+      border-radius:4px;
+      font-size:14px;
+      color:#333;
+    }
+
+    /* Small typographic tweaks to mimic screenshot */
+    .small-quiet {
+      color:#666;
+      font-size:13px;
+    }
+
+    /* Responsive adjustments */
+    @media (min-width:900px){
+      .headline { font-size:44px; }
+      .kicker { font-size:17px; }
+    }
+
+    @media (max-width:420px){
+      .headline { font-size:26px; }
+      .badge { padding:5px 10px; font-size:12px; }
+      .article { padding:0 6px; }
+    }
+  </style>
 </head>
 <body>
-    <form action="">
-        <h1 class="header">Sign in</h1>
-        <span>Need an account? <a href="#">Sign Up</a></span>
-        <div class="rows">
-            <a href="" role="button">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="20" height="20" data-view-component="true" class="octicon color-fg-default">
-                    <g clip-path="url(#clip0_643_9687)">
-                        <path d="M8.00018 3.16667C9.18018 3.16667 10.2368 3.57333 11.0702 4.36667L13.3535 2.08333C11.9668 0.793333 10.1568 0 8.00018 0C4.87352 0 2.17018 1.79333 0.853516 4.40667L3.51352 6.47C4.14352 4.57333 5.91352 3.16667 8.00018 3.16667Z" fill="#EA4335"></path>
-                        <path d="M15.66 8.18335C15.66 7.66002 15.61 7.15335 15.5333 6.66669H8V9.67335H12.3133C12.12 10.66 11.56 11.5 10.72 12.0667L13.2967 14.0667C14.8 12.6734 15.66 10.6134 15.66 8.18335Z" fill="#4285F4"></path>
-                        <path d="M3.51 9.53001C3.35 9.04668 3.25667 8.53334 3.25667 8.00001C3.25667 7.46668 3.34667 6.95334 3.51 6.47001L0.85 4.40668C0.306667 5.48668 0 6.70668 0 8.00001C0 9.29334 0.306667 10.5133 0.853333 11.5933L3.51 9.53001Z" fill="#FBBC05"></path>
-                        <path d="M8.0001 16C10.1601 16 11.9768 15.29 13.2968 14.0633L10.7201 12.0633C10.0034 12.5467 9.0801 12.83 8.0001 12.83C5.91343 12.83 4.14343 11.4233 3.5101 9.52667L0.850098 11.59C2.1701 14.2067 4.87343 16 8.0001 16Z" fill="#34A853"></path>
-                    </g>
-                    <defs>
-                        <clipPath id="clip0_643_9687">
-                        <rect width="16" height="16" fill="white"></rect>
-                        </clipPath>
-                    </defs>
-                </svg>
-                Use Google
-            </a>
-            <a href="" role="button">
-                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" width="20" height="20" data-view-component="true" class="octicon">
-                    <g clip-path="url(#clip0_3150_11451)">
-                        <path d="M8.08803 4.3535C8.74395 4.3535 9.56615 3.91006 10.0558 3.31881C10.4992 2.78299 10.8226 2.03469 10.8226 1.28639C10.8226 1.18477 10.8133 1.08314 10.7948 1C10.065 1.02771 9.18738 1.48963 8.6608 2.10859C8.24508 2.57975 7.86631 3.31881 7.86631 4.07635C7.86631 4.18721 7.88479 4.29807 7.89402 4.33502C7.94021 4.34426 8.01412 4.3535 8.08803 4.3535ZM5.77846 15.5318C6.67457 15.5318 7.07182 14.9313 8.18965 14.9313C9.32596 14.9313 9.57539 15.5133 10.5731 15.5133C11.5524 15.5133 12.2083 14.608 12.8273 13.7211C13.5201 12.7049 13.8065 11.7072 13.825 11.661C13.7603 11.6425 11.885 10.8757 11.885 8.7232C11.885 6.85707 13.3631 6.01639 13.4462 5.95172C12.467 4.5475 10.9796 4.51055 10.5731 4.51055C9.47377 4.51055 8.57766 5.1757 8.01412 5.1757C7.4044 5.1757 6.60066 4.5475 5.64912 4.5475C3.83842 4.5475 2 6.0441 2 8.87101C2 10.6263 2.68363 12.4832 3.52432 13.6842C4.2449 14.7004 4.87311 15.5318 5.77846 15.5318Z" fill="currentColor"></path>
-                    </g>
-                    <defs>
-                        <clipPath id="clip0_3150_11451">
-                        <rect width="16" height="16"></rect>
-                        </clipPath>
-                    </defs>
-                </svg>
-                Use Apple
-            </a>
-        </div>
-        <div class="divider"><hr><span>OR</span><hr></div>
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="email@email.com">
-        <label for="pass" class="space-between">
-            Password
-            <a href="#">Forgot Password?</a>
-        </label>
-        <div class="inp-group">
-            <input type="password" id="pass" placeholder="Enter Password">
-            <i class="hgi hgi-stroke hgi-view" id="eye"></i>
-        </div>
-        <div class="remember-me">
-            <input type="checkbox" name="remember_me" id="remem">
-            <label for="remem">Remember Me</label>
-        </div>
-        <button class="submit-btn">Sign In</button>
-    </form>
-    <script>
-        const mata = document.getElementById('eye');
-        const pass = document.getElementById('pass');
+  <div class="page">
+    <article class="article" aria-labelledby="main-heading">
+      <div class="badge-wrap">
+        <span class="badge">Culture &amp; Socials</span>
+      </div>
 
-        eye.addEventListener('click', () => {
-            if(pass.type === "password") {
-                pass.type = "text";
-                mata.classList.remove('hgi-view');
-                mata.classList.add('hgi-view-off');
-            } else {
-                pass.type = "password";
-                mata.classList.remove('hgi-view-off');
-                mata.classList.add('hgi-view');
-            }
-        });
-    </script>
+      <h1 id="main-heading" class="headline">
+        In Nashville's backyard, these towns are luring travelers with their quiet charm
+      </h1>
+
+      <p class="kicker">
+        Even country music stars are catching on to the appeal of Leiper’s Fork and Franklin, with their intimate venues, rolling hills, and front-porch communities.
+      </p>
+
+      <figure>
+        <!-- placeholder image: ganti src dengan gambar asli -->
+        <img class="hero" src="image.jpg" alt="People walking and musician on a street" />
+      </figure>
+
+      <div class="content">
+        <p>
+          Twenty miles south of <strong>Nashville</strong>'s neon signs, two <strong>Tennessee</strong> towns have been quietly attracting celebrities and country music stars like Chris Stapleton and Carrie Underwood. Franklin charms with its 19th-century downtown dotted with Southern boutiques, sophisticated dining, and Civil War sites. Nine miles west, the village of Leiper’s Fork landed on the National Register of Historic Places for its “folk vernacular” architecture, which includes simple structures authentic to this rural region.
+        </p>
+
+        <p>
+          This small community of 650 residents is renowned for its front porch guitar picking, art galleries, and live music. The peaceful pace is a cool glass of sweet tea compared to Nashville's constant commotion. These two small towns offer visitors the chance to rest, reflect, and reconnect with nature, while embracing creativity and comfort along the Natchez Trace Parkway.
+        </p>
+
+        <u class="small-quiet">
+          (Nashville is one of the hottest destinations in the U.S. Here's why you should go.)
+        </u>
+
+        <h2 class="section-title">A-list talent perform in small music venues</h2>
+        <p>
+          Franklin and Leiper's Fork are teeming with places that attract up-and-coming music acts and stars. Kimbro's Pickin' Parlor, Franklin’s juke joint for 20 years, buzzes with budding musicians amongst poster-plastered walls. Jelly Roll, Jack White, and Greta Van Fleet have jammed in the ragtag stage room, often described as banging and thriving.
+        </p>
+
+        <h2 class="section-title">Music City in the country</h2>
+        <p>
+          From intimate indoor attractions to boutique outdoor venues, the heart of this tight-knit creative community draws extraordinary talent. A limestone quarry near Franklin's horse farms is now the world-class FirstBank Amphitheater. This 7,500-seat, 140-acre venue feels like a nature preserve with ponds, trees, and wildlife.
+        </p>
+
+        <div class="author-box">
+          Cortney Fries is an award-winning, Chicago-based freelance writer who specializes in family travel, outdoor adventure, and wellness. You can follow her on <a href="#" aria-label="Instagram link">Instagram</a>.
+        </div>
+      </div>
+    </article>
+  </div>
 </body>
 </html>
